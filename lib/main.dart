@@ -150,9 +150,21 @@ class _QyriptalkAppState extends State<QyriptalkApp> {
           darkTheme: AppTheme.dark(),
           themeMode: app.themeMode,
           locale: app.locale,
+          localeResolutionCallback: (loc, supported) {
+            if (loc == null) return const Locale('en');
+            for (final s in supported) {
+              if (s.languageCode == loc.languageCode) return s;
+            }
+            return const Locale('en');
+          },
           supportedLocales: const [
-            Locale('tr'), Locale('en'), Locale('fr'),
-            Locale('es'), Locale('pt'), Locale('ru'), Locale('ar'),
+            Locale('en'), Locale('tr'), Locale('ar'), Locale('fa'), Locale('he'),
+            Locale('ur'), Locale('fr'), Locale('es'), Locale('pt'), Locale('de'),
+            Locale('it'), Locale('nl'), Locale('pl'), Locale('ru'), Locale('uk'),
+            Locale('ro'), Locale('el'), Locale('cs'), Locale('sv'), Locale('da'),
+            Locale('fi'), Locale('nb'), Locale('hu'), Locale('hi'), Locale('bn'),
+            Locale('id'), Locale('ms'), Locale('th'), Locale('vi'), Locale('zh'),
+            Locale('ja'), Locale('ko'),
           ],
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
